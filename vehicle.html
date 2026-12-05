@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>VIP VEHICLE | GITI ROLE PLAY</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Anton&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Anton&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&family=Anton&display=swap" rel="stylesheet"></noscript>
 <style>
   :root{
     --bg-top: #1E1E36;
@@ -25,7 +25,7 @@
   html,body{
     background: var(--ink);
     color: var(--cream);
-    font-family: 'Vazirmatn', sans-serif;
+    font-family: 'Vazirmatn', Tahoma, sans-serif;
     min-height: 100vh;
   }
 
@@ -368,16 +368,29 @@
 
 <script>
   let tg = null;
-  if (window.Telegram && window.Telegram.WebApp) {
+  function initTg() {
+    if (tg || !(window.Telegram && window.Telegram.WebApp)) return;
     tg = window.Telegram.WebApp;
-    tg.ready();
-    tg.expand();
-    if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
-    if (tg.BackButton) {
-      tg.BackButton.show();
-      tg.BackButton.onClick(() => { window.location.href = "index.html"; });
-    }
+    try {
+      tg.ready();
+      tg.expand();
+      if (tg.disableVerticalSwipes) tg.disableVerticalSwipes();
+      if (tg.BackButton) {
+        tg.BackButton.show();
+        tg.BackButton.onClick(() => { window.location.href = "index.html"; });
+      }
+    } catch (e) {}
   }
+  /* Telegram script loads in the background: if telegram.org is blocked/slow the page still opens instantly */
+  (function () {
+    try {
+      const s = document.createElement("script");
+      s.src = "https://telegram.org/js/telegram-web-app.js";
+      s.async = true; s.onload = initTg; s.onerror = function () {};
+      document.head.appendChild(s);
+    } catch (e) {}
+  })();
+  initTg();
 
   const socialLinks = {
     telegram:  "https://t.me/GitiRolePlay",

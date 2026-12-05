@@ -8,14 +8,14 @@
   // A shared package link (#pack-ID): flag it before first paint so the store never flashes.
   if (/^#(pack-|level-|tiers)/.test(location.hash)) document.documentElement.classList.add('direct');
 </script>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{--bg-top:#1E1E36;--bg-bottom:#0F1120;--panel:#262646;--panel-2:#1b1b34;--gold:#FFD4A9;--ink:#1E1E36;--cream:#fff;--dim:#a9a9cc;
   --shadow:0 10px 28px rgba(0,0,0,.32);--latin:'Plus Jakarta Sans','Vazirmatn',sans-serif}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{background:var(--bg-bottom);color:var(--cream);font-family:'Vazirmatn',sans-serif;min-height:100vh}
+html,body{background:var(--bg-bottom);color:var(--cream);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh}
 body{background:linear-gradient(180deg,var(--bg-top),var(--bg-bottom));background-attachment:fixed}
 img{display:block}button{font-family:inherit}
 .wrap{max-width:480px;margin:0 auto;padding:0 16px 40px}
@@ -272,7 +272,7 @@ html.direct .s-bar{justify-content:center}html.direct .s-bar>*{max-width:560px}
       <a href="https://gitirp.ir/privacy.html">حریم خصوصی</a>
       <a href="https://gitirp.ir/terms.html">شرایط استفاده</a>
       <a href="mailto:info@gitirp.ir" dir="ltr">info@gitirp.ir</a>
-      <div class="enamad-badge"><a referrerpolicy="origin" target="_blank" href="https://trustseal.enamad.ir/?id=7269555&Code=RnvalKv2yIuAWXG816Mct9c7wpxuP1vj"><img referrerpolicy="origin" src="https://trustseal.enamad.ir/logo.aspx?id=7269555&Code=RnvalKv2yIuAWXG816Mct9c7wpxuP1vj" alt="enamad"></a></div>
+      <div class="enamad-badge"><a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=7269555&Code=RnvalKv2yIuAWXG816Mct9c7wpxuP1vj'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=7269555&Code=RnvalKv2yIuAWXG816Mct9c7wpxuP1vj' alt='' style='cursor:pointer' code='RnvalKv2yIuAWXG816Mct9c7wpxuP1vj'></a></div>
     </nav>
     <div class="g-f-copy">© <span id="gYear"></span> GITI ROLE PLAY</div>
   </footer>
@@ -308,7 +308,10 @@ html.direct .s-bar{justify-content:center}html.direct .s-bar>*{max-width:560px}
 
 <script>
 let tg=null;
-if(window.Telegram&&window.Telegram.WebApp){tg=window.Telegram.WebApp;tg.ready();tg.expand();if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();if(tg.BackButton)tg.BackButton.hide();}
+function initTg(){if(tg||!(window.Telegram&&window.Telegram.WebApp))return;tg=window.Telegram.WebApp;try{tg.ready();tg.expand();if(tg.disableVerticalSwipes)tg.disableVerticalSwipes();if(tg.BackButton)tg.BackButton.hide();}catch(e){}}
+/* Telegram script loads in the background: if telegram.org is blocked/slow the store still opens instantly */
+(function(){try{const s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";s.async=true;s.onload=initTg;s.onerror=function(){};document.head.appendChild(s)}catch(e){}})();
+initTg();
 const $=id=>document.getElementById(id),root=document.documentElement;
 const openUrl=u=>{if(tg){u.indexOf("t.me/")>-1?tg.openTelegramLink(u):tg.openLink(u)}else window.open(u,"_blank")};
 try{$("gYear").textContent=new Date().toLocaleDateString("fa-IR-u-ca-persian",{year:"numeric"})}catch(e){}
