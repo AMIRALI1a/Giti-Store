@@ -33,7 +33,16 @@
     '.gc-row:last-child{border:0}' +
     '.gc-row span:first-child{color:#a9a9cc;flex-shrink:0}' +
     '.gc-row span:last-child{font-weight:600;text-align:left;word-break:break-word}' +
-    '.gc-row .gold{color:#FFD4A9;font-weight:800;font-size:15px}';
+    '.gc-row .gold{color:#FFD4A9;font-weight:800;font-size:15px}' +
+    '.gc-pic{margin:20px 0 14px;border-radius:18px;overflow:hidden;background:#17172c;border:1px solid #38386099;min-height:150px;max-height:300px;display:flex;align-items:center;justify-content:center}' +
+    '.gc-pic.tap{cursor:zoom-in}' +
+    '.gc-pic img{display:block;width:100%;max-height:300px;object-fit:contain}' +
+    '.gc-idn{font-size:34px;font-weight:800;color:#FFD4A9;padding:44px 0}' +
+    '.gc-price{display:flex;align-items:center;gap:6px;margin:8px 0 4px;color:#FFD4A9;font-weight:800;font-size:18px}' +
+    '.gc-price small{font-size:12px;color:#a9a9cc;font-weight:600}' +
+    '.gc-zoom{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.94);display:flex;align-items:center;justify-content:center;padding:14px;cursor:zoom-out}' +
+    '.gc-zoom img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px}' +
+    '.gc-zoom b{position:absolute;top:calc(14px + env(safe-area-inset-top,0px));left:16px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px;display:flex;align-items:center;justify-content:center}';
 
   function ensure() {
     if (el) return;
@@ -144,8 +153,41 @@
     requestAnimationFrame(function () { el.classList.add("on"); });
   }
 
+  function safeImg(v) {
+    v = String(v || "");
+    if (/^data:image\/(png|jpe?g|webp|gif);base64,[a-z0-9+\/=]+$/i.test(v)) return v;
+    if (/^https:\/\//i.test(v)) return v;
+    return "";
+  }
+
+  function zoom(src) {
+    var z = document.createElement("div");
+    z.className = "gc-zoom";
+    z.innerHTML = '<b>×</b><img alt="">';
+    z.querySelector("img").src = src;
+    z.addEventListener("click", function () { z.remove(); });
+    document.body.appendChild(z);
+  }
+
+  // Sheet for one skin / car: picture (tap = full screen), name, price, buy button → same questions + invoice flow
+  function item(o) {
+    ensure();
+    o = o || {};
+    st = { opts: o, invoice: null };
+    var img = safeImg(o.image);
+    body(
+      '<div class="gc-pic' + (img ? " tap" : "") + '" id="gcPic">' + (img ? '<img src="' + esc(img) + '" alt="">' : '<span class="gc-idn">#' + esc(o.idLabel || "") + '</span>') + '</div>' +
+      '<div class="gc-h" style="margin:6px 0 4px">' + esc(o.title || "") + '</div>' +
+      '<div class="gc-price"><img src="toman.png" alt="تومان" width="16" height="16"><span>' + fa(o.price) + '</span><small>تومان</small></div>' +
+      '<button class="gc-btn go" id="gcBuy" type="button">خرید</button>'
+    );
+    if (img) $("#gcPic").addEventListener("click", function () { zoom(img); });
+    $("#gcBuy").addEventListener("click", function () { form(); });
+    requestAnimationFrame(function () { el.classList.add("on"); });
+  }
+
   // coming back with the browser's back button from the bank page: start clean
   window.addEventListener("pageshow", function (e) { if (e.persisted && el) close(); });
 
-  window.GitiCheckout = { open: open, close: close };
+  window.GitiCheckout = { open: open, item: item, close: close };
 })();
