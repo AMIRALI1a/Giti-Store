@@ -773,16 +773,12 @@
   })();
 
   buyBtn.addEventListener("click", () => {
-    const v = parseFloat(slider.value);
-    if (v <= 0) return;
-    const url = `https://t.me/yourbot?start=buy_money_${v}`;
-    if (tg) {
-      tg.openTelegramLink(url);
-    } else {
-      window.open(url, "_blank");
-    }
+    const v = Math.round(parseFloat(slider.value) * 10) / 10;
+    if (!(v > 0)) return;
+    GitiCheckout.open({ kind: "money", qty: v, title: "شارژ پول بازی: " + v.toLocaleString("fa-IR") + " میلیون دلار" });
   });
 </script>
 
+<script src="checkout.js"></script>
 </body>
 </html>

@@ -463,8 +463,9 @@
           <div class="price"><span class="toman-amt"><img src="toman.png" alt="تومان"><span>${escapeHTML(fmt(s.price))}</span></span></div>
         </div>
       `;
-      // No sub-page exists yet for individual skins — reserved for later.
-      card.addEventListener("click", () => {});
+      const openItem = () => GitiCheckout.item({ kind: "skin", ref: s.pid, title: "Skin ID " + s.id, idLabel: s.id, price: s.price, image: s.image });
+      card.addEventListener("click", openItem);
+      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openItem(); } });
       grid.appendChild(card);
     });
   }
@@ -483,7 +484,7 @@
       const data = await res.json();
       skins = (data.products || [])
         .filter(p => p.type === "skin")
-        .map(p => ({ id: p.name, price: Number(p.price) || 0, image: p.image || "" }));
+        .map(p => ({ pid: p.id, id: p.name, price: Number(p.price) || 0, image: p.image || "" }));
       render(skins);
       document.getElementById("countNum").textContent = skins.length;
     } catch (e) {
@@ -524,5 +525,6 @@
   });
 </script>
 
+<script src="checkout.js"></script>
 </body>
 </html>

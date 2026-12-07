@@ -772,16 +772,12 @@
   })();
 
   buyBtn.addEventListener("click", () => {
-    const v = parseFloat(slider.value);
-    if (v <= 0) return;
-    const url = `https://t.me/yourbot?start=buy_donate_${v}`;
-    if (tg) {
-      tg.openTelegramLink(url);
-    } else {
-      window.open(url, "_blank");
-    }
+    const v = Math.floor(parseFloat(slider.value));
+    if (!(v >= 1)) return;
+    GitiCheckout.open({ kind: "donate", qty: v, title: "دونیت: " + v.toLocaleString("fa-IR") + " سکه" });
   });
 </script>
 
+<script src="checkout.js"></script>
 </body>
 </html>

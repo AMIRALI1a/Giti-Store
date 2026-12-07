@@ -474,8 +474,9 @@
           <span class="toman-amt"><img src="toman.png" alt="تومان"><span>${escapeHTML(fmt(s.price))}</span></span>
         </div>
       `;
-      // No sub-page exists yet for individual vehicles — reserved for later.
-      card.addEventListener("click", () => {});
+      const openItem = () => GitiCheckout.item({ kind: "car", ref: s.pid, title: "Vehicle ID: " + s.id + (s.name ? " - " + s.name : ""), idLabel: s.id, price: s.price, image: s.image });
+      card.addEventListener("click", openItem);
+      card.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openItem(); } });
       grid.appendChild(card);
     });
   }
@@ -496,7 +497,7 @@
         .filter(p => p.type === "car")
         .map(p => {
           const [id, name] = (p.name || "").split("|");
-          return { id, name: name || "", price: Number(p.price) || 0, image: p.image || "" };
+          return { pid: p.id, id, name: name || "", price: Number(p.price) || 0, image: p.image || "" };
         });
       render(vehicles);
       document.getElementById("countNum").textContent = vehicles.length;
@@ -538,5 +539,6 @@
   });
 </script>
 
+<script src="checkout.js"></script>
 </body>
 </html>
