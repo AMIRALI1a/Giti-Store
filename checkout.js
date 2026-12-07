@@ -138,7 +138,7 @@
         body: JSON.stringify({ token: st.invoice.token })
       });
       var d = await r.json().catch(function () { return {}; });
-      if (!r.ok || !d.url) throw new Error(d.error || "اتصال به درگاه ناموفق بود.");
+      if (!r.ok || !d.url) throw new Error((d.error || "اتصال به درگاه ناموفق بود.") + (d.detail ? " [" + d.detail + "]" : ""));
       window.location.href = d.url;
     } catch (e) {
       err.textContent = e.message || "ارتباط برقرار نشد. اینترنت را بررسی کن.";
